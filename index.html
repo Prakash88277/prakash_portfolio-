@@ -26,18 +26,19 @@
 
       <nav class="nav-menu">
         <ul class="nav-links">
-          <li><a href="index.html" class="nav-link active">Home</a></li>
-          <li><a href="projects.html" class="nav-link">Projects</a></li>
-          <li><a href="experience.html" class="nav-link">Experience</a></li>
-          <li><a href="about.html" class="nav-link">About</a></li>
-          <li><a href="resume.pdf" class="btn btn-primary" download>Resume</a></li>
+          <li><a href="#home" class="nav-link active">Home</a></li>
+          <li><a href="#experience" class="nav-link">Experience</a></li>
+          <li><a href="#projects" class="nav-link">Projects</a></li>
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="https://drive.google.com/file/d/1Ytzmr9S6IWhW_uQ8YDRVdErIV_W5110u/view?usp=sharing"
+              target="_blank" class="btn btn-primary" download>Resume</a></li>
         </ul>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="hero container">
+    <section id="home" class="hero container">
       <span class="kicker">AI/ML Developer &middot; Data Science Graduate</span>
       <h1>
         <span class="line-wrap"><span class="line-inner">Building precision AI</span></span>
@@ -47,13 +48,13 @@
       <p class="hero-subhead">From cascading deep learning pipelines for disease detection to full-stack generative AI
         solutions, I design and ship intelligent software.</p>
       <div class="hero-ctas">
-        <a href="projects.html" class="btn">View Projects</a>
-        <a href="https://drive.google.com/file/d/1Ytzmr9S6IWhW_uQ8YDRVdErIV_W5110u/view?usp=sharing"
+        <a href="#projects" class="btn">View Projects</a>
+        <a href="https://drive.google.com/file/d/1Ytzmr9S6IWhW_uQ8YDRVdErIV_W5110u/view?usp=sharing" target="_blank"
           class="btn btn-primary" download>Download Resume</a>
       </div>
     </section>
 
-    <section class="proof-strip">
+    <section id="experience" class="proof-strip">
       <div class="container proof-grid">
         <div class="proof-item">
           <span class="proof-number-wrap">
@@ -82,9 +83,9 @@
       </div>
     </section>
 
-    <section class="featured-projects container">
+    <section id="projects" class="featured-projects container">
       <div class="section-header">
-        <h2 class="section-title">Selected Work</h2>
+        <h2 class="section-title">Projects</h2>
       </div>
 
       <div class="projects-list">
@@ -100,7 +101,7 @@
           <div class="project-desc-wrapper">
             <p class="project-desc">Production-ready web app using a cascading dual-model pipeline (ResNet50 &rarr;
               EfficientNetB0) for high-precision disease identification, achieving 90% overall accuracy.</p>
-            <a href="projects.html" class="project-link">View Details</a>
+            <button type="button" class="project-link" data-project="plant-disease">View Details</button>
           </div>
         </article>
 
@@ -117,7 +118,7 @@
           <div class="project-desc-wrapper">
             <p class="project-desc">Full-stack web application generating ATS-scored resumes and job-specific cover
               letters with real-time preview and PDF export capabilities.</p>
-            <a href="projects.html" class="project-link">View Details</a>
+            <button type="button" class="project-link" data-project="resume-generator">View Details</button>
           </div>
         </article>
 
@@ -133,31 +134,42 @@
           <div class="project-desc-wrapper">
             <p class="project-desc">End-to-end automated pipeline to parse resumes, scrape job listings, and match
               candidates using keyword extraction.</p>
-            <a href="projects.html" class="project-link">View Details</a>
+            <button type="button" class="project-link" data-project="job-recommendation">View Details</button>
           </div>
         </article>
       </div>
-
-      <div class="view-all-wrapper">
-        <a href="projects.html" class="view-all-link">View all projects &rarr;</a>
-      </div>
     </section>
 
-    <section class="tech-strip container">
+    <section id="about" class="tech-strip container">
       <div class="tech-container">
         <span class="tech-label">Core Capabilities</span>
         <div class="tech-list">
-          <span>Python</span>
-          <span>TensorFlow</span>
-          <span>FastAPI</span>
-          <span>React</span>
-          <span>NLP</span>
-          <span>Generative AI</span>
-          <span>OpenCV</span>
-          <span>MongoDB</span>
-          <span>SQL</span>
-          <span>Docker</span>
-          <span>Git/GitHub</span>
+          <div class="tech-group">
+            <h3 class="tech-group-title">AI &amp; ML</h3>
+            <ul class="tech-group-items">
+              <li>TensorFlow</li>
+              <li>NLP</li>
+              <li>Generative AI</li>
+              <li>OpenCV</li>
+            </ul>
+          </div>
+          <div class="tech-group">
+            <h3 class="tech-group-title">Development</h3>
+            <ul class="tech-group-items">
+              <li>Python</li>
+              <li>FastAPI</li>
+              <li>React</li>
+            </ul>
+          </div>
+          <div class="tech-group">
+            <h3 class="tech-group-title">Data &amp; DevOps</h3>
+            <ul class="tech-group-items">
+              <li>SQL</li>
+              <li>MongoDB</li>
+              <li>Docker</li>
+              <li>Git/GitHub</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -175,6 +187,26 @@
       </div>
     </div>
   </footer>
+
+  <div id="project-modal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="project-modal-backdrop" data-close-modal></div>
+    <div class="project-modal-card" role="document">
+      <button type="button" class="modal-close" data-close-modal aria-label="Close project details">&times;</button>
+      <span class="modal-kicker">Project Details</span>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <div id="modal-tags" class="project-tags modal-tags"></div>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div class="modal-details-block">
+        <span class="modal-section-label">Key Highlights</span>
+        <ul id="modal-highlights" class="modal-highlights"></ul>
+      </div>
+      <div class="modal-footer">
+        <a id="modal-github-link" href="https://github.com/Prakash88277" target="_blank" rel="noopener noreferrer"
+          class="btn btn-primary">View on GitHub &nearr;</a>
+        <button type="button" class="btn" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
 
   <script src="script.js"></script>
 </body>
